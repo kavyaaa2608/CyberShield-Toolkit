@@ -33,7 +33,7 @@ export function analyzePassword(pw: string): StrengthResult {
   if (pw.length >= 16) score++;
   if (COMMON.has(pw.toLowerCase()) || /(.)\1{3,}/.test(pw)) score = Math.max(0, score - 2);
   if (!pw) score = 0;
-  score = Math.min(5, Math.max(0, score)) as StrengthResult["score"];
+  const finalScore = Math.min(5, Math.max(0, score)) as StrengthResult["score"];
 
   const labels = ["Empty", "Very Weak", "Weak", "Fair", "Strong", "Very Strong"];
   const suggestions: string[] = [];
@@ -46,9 +46,9 @@ export function analyzePassword(pw: string): StrengthResult {
   if (/(.)\1{3,}/.test(pw)) suggestions.push("Avoid repeating the same character.");
 
   return {
-    score,
-    label: labels[score],
-    percent: (score / 5) * 100,
+    score: finalScore,
+    label: labels[finalScore],
+    percent: (finalScore / 5) * 100,
     checks,
     suggestions,
   };
