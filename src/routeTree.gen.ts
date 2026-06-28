@@ -9,38 +9,140 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ToolsUrlCheckerRouteImport } from './routes/tools.url-checker'
+import { Route as ToolsScamDetectorRouteImport } from './routes/tools.scam-detector'
+import { Route as ToolsPhishingDetectorRouteImport } from './routes/tools.phishing-detector'
+import { Route as ToolsPasswordStrengthRouteImport } from './routes/tools.password-strength'
+import { Route as ToolsPasswordGeneratorRouteImport } from './routes/tools.password-generator'
+import { Route as ToolsHashGeneratorRouteImport } from './routes/tools.hash-generator'
 
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsUrlCheckerRoute = ToolsUrlCheckerRouteImport.update({
+  id: '/tools/url-checker',
+  path: '/tools/url-checker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsScamDetectorRoute = ToolsScamDetectorRouteImport.update({
+  id: '/tools/scam-detector',
+  path: '/tools/scam-detector',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsPhishingDetectorRoute = ToolsPhishingDetectorRouteImport.update({
+  id: '/tools/phishing-detector',
+  path: '/tools/phishing-detector',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsPasswordStrengthRoute = ToolsPasswordStrengthRouteImport.update({
+  id: '/tools/password-strength',
+  path: '/tools/password-strength',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsPasswordGeneratorRoute = ToolsPasswordGeneratorRouteImport.update({
+  id: '/tools/password-generator',
+  path: '/tools/password-generator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsHashGeneratorRoute = ToolsHashGeneratorRouteImport.update({
+  id: '/tools/hash-generator',
+  path: '/tools/hash-generator',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/tools/hash-generator': typeof ToolsHashGeneratorRoute
+  '/tools/password-generator': typeof ToolsPasswordGeneratorRoute
+  '/tools/password-strength': typeof ToolsPasswordStrengthRoute
+  '/tools/phishing-detector': typeof ToolsPhishingDetectorRoute
+  '/tools/scam-detector': typeof ToolsScamDetectorRoute
+  '/tools/url-checker': typeof ToolsUrlCheckerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/tools/hash-generator': typeof ToolsHashGeneratorRoute
+  '/tools/password-generator': typeof ToolsPasswordGeneratorRoute
+  '/tools/password-strength': typeof ToolsPasswordStrengthRoute
+  '/tools/phishing-detector': typeof ToolsPhishingDetectorRoute
+  '/tools/scam-detector': typeof ToolsScamDetectorRoute
+  '/tools/url-checker': typeof ToolsUrlCheckerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/tools/hash-generator': typeof ToolsHashGeneratorRoute
+  '/tools/password-generator': typeof ToolsPasswordGeneratorRoute
+  '/tools/password-strength': typeof ToolsPasswordStrengthRoute
+  '/tools/phishing-detector': typeof ToolsPhishingDetectorRoute
+  '/tools/scam-detector': typeof ToolsScamDetectorRoute
+  '/tools/url-checker': typeof ToolsUrlCheckerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/tools/hash-generator'
+    | '/tools/password-generator'
+    | '/tools/password-strength'
+    | '/tools/phishing-detector'
+    | '/tools/scam-detector'
+    | '/tools/url-checker'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/tools/hash-generator'
+    | '/tools/password-generator'
+    | '/tools/password-strength'
+    | '/tools/phishing-detector'
+    | '/tools/scam-detector'
+    | '/tools/url-checker'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/tools/hash-generator'
+    | '/tools/password-generator'
+    | '/tools/password-strength'
+    | '/tools/phishing-detector'
+    | '/tools/scam-detector'
+    | '/tools/url-checker'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ToolsHashGeneratorRoute: typeof ToolsHashGeneratorRoute
+  ToolsPasswordGeneratorRoute: typeof ToolsPasswordGeneratorRoute
+  ToolsPasswordStrengthRoute: typeof ToolsPasswordStrengthRoute
+  ToolsPhishingDetectorRoute: typeof ToolsPhishingDetectorRoute
+  ToolsScamDetectorRoute: typeof ToolsScamDetectorRoute
+  ToolsUrlCheckerRoute: typeof ToolsUrlCheckerRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,22 +150,61 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools/url-checker': {
+      id: '/tools/url-checker'
+      path: '/tools/url-checker'
+      fullPath: '/tools/url-checker'
+      preLoaderRoute: typeof ToolsUrlCheckerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/scam-detector': {
+      id: '/tools/scam-detector'
+      path: '/tools/scam-detector'
+      fullPath: '/tools/scam-detector'
+      preLoaderRoute: typeof ToolsScamDetectorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/phishing-detector': {
+      id: '/tools/phishing-detector'
+      path: '/tools/phishing-detector'
+      fullPath: '/tools/phishing-detector'
+      preLoaderRoute: typeof ToolsPhishingDetectorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/password-strength': {
+      id: '/tools/password-strength'
+      path: '/tools/password-strength'
+      fullPath: '/tools/password-strength'
+      preLoaderRoute: typeof ToolsPasswordStrengthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/password-generator': {
+      id: '/tools/password-generator'
+      path: '/tools/password-generator'
+      fullPath: '/tools/password-generator'
+      preLoaderRoute: typeof ToolsPasswordGeneratorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/hash-generator': {
+      id: '/tools/hash-generator'
+      path: '/tools/hash-generator'
+      fullPath: '/tools/hash-generator'
+      preLoaderRoute: typeof ToolsHashGeneratorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ToolsHashGeneratorRoute: ToolsHashGeneratorRoute,
+  ToolsPasswordGeneratorRoute: ToolsPasswordGeneratorRoute,
+  ToolsPasswordStrengthRoute: ToolsPasswordStrengthRoute,
+  ToolsPhishingDetectorRoute: ToolsPhishingDetectorRoute,
+  ToolsScamDetectorRoute: ToolsScamDetectorRoute,
+  ToolsUrlCheckerRoute: ToolsUrlCheckerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
